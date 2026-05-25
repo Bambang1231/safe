@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8" />
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+/>
+
+<title>Admin Produk - Safe Home</title>
+
+<!-- FONT -->
+<link
+  href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+  rel="stylesheet"
+/>
+
+<!-- SWEET ALERT -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#f4f7fb;
+  color:#222;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+
+  width:100%;
+
+  background:white;
+
+  padding:18px 25px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  box-shadow:
+  0 2px 15px rgba(0,0,0,.05);
+
+  position:sticky;
+  top:0;
+  z-index:999;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo img{
+  width:50px;
+  height:50px;
+  border-radius:14px;
+  object-fit:cover;
+}
+
+.logo h1{
+  color:#0095ff;
+  font-size:24px;
+  font-weight:800;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+  width:100%;
+  max-width:1500px;
+  margin:auto;
+  padding:25px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+
+  background:white;
+
+  border-radius:28px;
+
+  padding:25px;
+
+  margin-bottom:25px;
+
+  box-shadow:
+  0 15px 40px rgba(0,0,0,.05);
+}
+
+.title{
+
+  font-size:28px;
+
+  font-weight:800;
+
+  margin-bottom:25px;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  1fr 1fr;
+
+  gap:20px;
+}
+
+.input-group{
+  margin-bottom:18px;
+}
+
+.input-group label{
+
+  display:block;
+
+  margin-bottom:8px;
+
+  font-weight:600;
+}
+
+.input-group input,
+.input-group textarea{
+
+  width:100%;
+
+  padding:15px;
+
+  border:1px solid #ddd;
+
+  border-radius:16px;
+
+  font-size:15px;
+
+  font-family:'Poppins',sans-serif;
+
+  outline:none;
+
+  transition:.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+
+  border-color:#0095ff;
+
+  box-shadow:
+  0 0 0 5px rgba(0,149,255,.1);
+}
+
+textarea{
+  min-height:120px;
+  resize:none;
+}
+
+.full{
+  grid-column:1/3;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.button{
+
+  padding:16px 22px;
+
+  border:none;
+
+  border-radius:16px;
+
+  background:
+  linear-gradient(
+    135deg,
+    #0095ff,
+    #00b7ff
+  );
+
+  color:white;
+
+  font-size:16px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.button:hover{
+
+  transform:translateY(-3px);
+
+  box-shadow:
+  0 10px 25px rgba(0,149,255,.3);
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrapper{
+  overflow:auto;
+}
+
+table{
+
+  width:100%;
+
+  border-collapse:collapse;
+
+  min-width:1200px;
+}
+
+table th{
+
+  background:#0095ff;
+
+  color:white;
+
+  padding:15px;
+
+  text-align:left;
+}
+
+table td{
+
+  padding:15px;
+
+  border-bottom:1px solid #eee;
+}
+
+table img{
+
+  width:80px;
+  height:80px;
+
+  border-radius:12px;
+
+  object-fit:cover;
+}
+
+/* =========================
+   ACTION BUTTON
+========================= */
+
+.action-btn{
+
+  padding:10px 14px;
+
+  border:none;
+
+  border-radius:12px;
+
+  color:white;
+
+  cursor:pointer;
+
+  font-weight:600;
+
+  margin-right:8px;
+}
+
+.edit{
+  background:#ff9800;
+}
+
+.delete{
+  background:#ff3b30;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .full{
+    grid-column:auto;
+  }
+
+  .container{
+    padding:15px;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+  <div class="logo">
+
+    <img
+      src="logo.jpg"
+      alt="logo"
+    >
+
+    <h1>Safe Home Admin</h1>
+
+  </div>
+
+</header>
+
+<!-- CONTENT -->
+
+<div class="container">
+
+  <!-- FORM -->
+
+  <div class="card">
+
+    <h2 class="title">
+      Tambah / Edit Produk
+    </h2>
+
+    <div class="form-grid">
+
+      <div class="input-group">
+
+        <label>ID Produk</label>
+
+        <input
+          type="text"
+          id="id"
+          placeholder="1"
+        >
+
+      </div>
+
+      <div class="input-group">
+
+        <label>Nama Produk</label>
+
+        <input
+          type="text"
+          id="nama"
+          placeholder="CCTV Smart"
+        >
+
+      </div>
+
+      <div class="input-group">
+
+        <label>Harga</label>
+
+        <input
+          type="number"
+          id="harga"
+          placeholder="500000"
+        >
+
+      </div>
+
+      <div class="input-group">
+
+        <label>Gambar Utama</label>
+
+        <input
+          type="text"
+          id="gambar"
+          placeholder="https://..."
+        >
+
+      </div>
+
+      <div class="input-group">
+
+        <label>Gambar 2</label>
+
+        <input
+          type="text"
+          id="gambar2"
+          placeholder="https://..."
+        >
+
+      </div>
+
+      <div class="input-group">
+
+        <label>Gambar 3</label>
+
+        <input
+          type="text"
+          id="gambar3"
+          placeholder="https://..."
+        >
+
+      </div>
+
+      <div class="input-group full">
+
+        <label>Video Produk</label>
+
+        <input
+          type="text"
+          id="video"
+          placeholder="https://..."
+        >
+
+      </div>
+
+      <div class="input-group full">
+
+        <label>Deskripsi</label>
+
+        <textarea
+          id="deskripsi"
+          placeholder="Deskripsi produk..."
+        ></textarea>
+
+      </div>
+
+    </div>
+
+    <button
+      class="button"
+      onclick="saveProduct()"
+    >
+
+      Simpan Produk
+
+    </button>
+
+  </div>
+
+  <!-- TABLE -->
+
+  <div class="card">
+
+    <h2 class="title">
+      Daftar Produk
+    </h2>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>ID</th>
+            <th>Gambar</th>
+            <th>Nama</th>
+            <th>Harga</th>
+            <th>Aksi</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="productTable">
+
+          <tr>
+
+            <td colspan="5">
+              Memuat produk...
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const API =
+'/api/admin';
+
+let allProducts = [];
+
+/* =========================
+   LOAD PRODUCTS
+========================= */
+
+async function loadProducts(){
+
+  try{
+
+    const response =
+    await fetch(API);
+
+    const products =
+    await response.json();
+
+    allProducts = products;
+
+    const table =
+    document.getElementById(
+      'productTable'
+    );
+
+    table.innerHTML = '';
+
+    products.forEach(product => {
+
+      table.innerHTML += `
+
+        <tr>
+
+          <td>
+            ${product.id}
+          </td>
+
+          <td>
+
+            <img
+              src="${
+                product.gambar ||
+                'https://via.placeholder.com/100'
+              }"
+            >
+
+          </td>
+
+          <td>
+            ${product.nama}
+          </td>
+
+          <td>
+
+            Rp ${Number(
+              product.harga
+            ).toLocaleString('id-ID')}
+
+          </td>
+
+          <td>
+
+            <button
+              class="action-btn edit"
+
+              onclick="
+                editProduct('${product.id}')
+              "
+            >
+
+              Edit
+
+            </button>
+
+            <button
+              class="action-btn delete"
+
+              onclick="
+                deleteProduct('${product.id}')
+              "
+            >
+
+              Hapus
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      `;
+
+    });
+
+  }catch(error){
+
+    console.log(error);
+
+    Swal.fire({
+
+      icon:'error',
+
+      title:'Oops...',
+
+      text:'Gagal memuat produk'
+
+    });
+
+  }
+
+}
+
+loadProducts();
+
+/* =========================
+   SAVE PRODUCT
+========================= */
+
+async function saveProduct(){
+
+  const product = {
+
+    id:
+    document.getElementById('id').value,
+
+    nama:
+    document.getElementById('nama').value,
+
+    harga:
+    document.getElementById('harga').value,
+
+    gambar:
+    document.getElementById('gambar').value,
+
+    gambar2:
+    document.getElementById('gambar2').value,
+
+    gambar3:
+    document.getElementById('gambar3').value,
+
+    video:
+    document.getElementById('video').value,
+
+    deskripsi:
+    document.getElementById('deskripsi').value
+
+  };
+
+  if(
+    !product.id ||
+    !product.nama ||
+    !product.harga
+  ){
+
+    Swal.fire({
+
+      icon:'warning',
+
+      title:'Data belum lengkap'
+
+    });
+
+    return;
+
+  }
+
+  try{
+
+    const response =
+    await fetch(
+
+      API,
+
+      {
+
+        method:'POST',
+
+        headers:{
+          'Content-Type':
+          'application/json'
+        },
+
+        body:JSON.stringify(product)
+
+      }
+
+    );
+
+    const result =
+    await response.json();
+
+    if(result.success){
+
+      Swal.fire({
+
+        icon:'success',
+
+        title:'Berhasil',
+
+        text:'Produk berhasil disimpan'
+
+      });
+
+      clearForm();
+
+      loadProducts();
+
+    }
+
+  }catch(error){
+
+    console.log(error);
+
+  }
+
+}
+
+/* =========================
+   EDIT
+========================= */
+
+function editProduct(id){
+
+  const product =
+  allProducts.find(
+    item => item.id == id
+  );
+
+  document.getElementById('id').value =
+  product.id;
+
+  document.getElementById('nama').value =
+  product.nama;
+
+  document.getElementById('harga').value =
+  product.harga;
+
+  document.getElementById('gambar').value =
+  product.gambar;
+
+  document.getElementById('gambar2').value =
+  product.gambar2 || '';
+
+  document.getElementById('gambar3').value =
+  product.gambar3 || '';
+
+  document.getElementById('video').value =
+  product.video || '';
+
+  document.getElementById('deskripsi').value =
+  product.deskripsi || '';
+
+  window.scrollTo({
+
+    top:0,
+
+    behavior:'smooth'
+
+  });
+
+}
+
+/* =========================
+   DELETE
+========================= */
+
+async function deleteProduct(id){
+
+  const confirm =
+  await Swal.fire({
+
+    title:'Hapus Produk?',
+
+    text:'Produk akan dihapus',
+
+    icon:'warning',
+
+    showCancelButton:true,
+
+    confirmButtonColor:'#ff3b30',
+
+    confirmButtonText:'Hapus'
+
+  });
+
+  if(!confirm.isConfirmed){
+
+    return;
+
+  }
+
+  try{
+
+    const response =
+    await fetch(
+
+      API,
+
+      {
+
+        method:'DELETE',
+
+        headers:{
+          'Content-Type':
+          'application/json'
+        },
+
+        body:JSON.stringify({ id })
+
+      }
+
+    );
+
+    const result =
+    await response.json();
+
+    if(result.success){
+
+      Swal.fire({
+
+        icon:'success',
+
+        title:'Berhasil dihapus'
+
+      });
+
+      loadProducts();
+
+    }
+
+  }catch(error){
+
+    console.log(error);
+
+  }
+
+}
+
+/* =========================
+   CLEAR FORM
+========================= */
+
+function clearForm(){
+
+  document.getElementById('id').value = '';
+
+  document.getElementById('nama').value = '';
+
+  document.getElementById('harga').value = '';
+
+  document.getElementById('gambar').value = '';
+
+  document.getElementById('gambar2').value = '';
+
+  document.getElementById('gambar3').value = '';
+
+  document.getElementById('video').value = '';
+
+  document.getElementById('deskripsi').value = '';
+
+}
+
+</script>
+
+</body>
+</html>

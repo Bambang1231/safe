@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8" />
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+/>
+
+<title>Checkout - Safe Home</title>
+
+<!-- FONT -->
+<link
+  href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+  rel="stylesheet"
+/>
+
+<!-- SWEET ALERT -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#f4f7fb;
+  color:#222;
+  overflow-x:hidden;
+}
+
+/* =========================
+   SPLASH
+========================= */
+
+.splash{
+
+  position:fixed;
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100vh;
+
+  background:
+  linear-gradient(
+    135deg,
+    #0095ff,
+    #00c6ff
+  );
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  z-index:99999;
+
+  transition:.6s;
+}
+
+.splash.hide{
+  opacity:0;
+  visibility:hidden;
+}
+
+.splash-logo{
+
+  width:120px;
+  height:120px;
+
+  background:white;
+
+  padding:12px;
+
+  border-radius:30px;
+
+  box-shadow:
+  0 15px 40px rgba(0,0,0,.2);
+
+  margin-bottom:20px;
+
+  animation:float 2s infinite ease-in-out;
+}
+
+.splash-logo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:20px;
+}
+
+.splash h1{
+  color:white;
+  font-size:34px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.loader{
+
+  width:50px;
+  height:50px;
+
+  border:
+  4px solid rgba(255,255,255,.3);
+
+  border-top:
+  4px solid white;
+
+  border-radius:50%;
+
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  100%{
+    transform:rotate(360deg);
+  }
+}
+
+@keyframes float{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+
+  width:100%;
+
+  background:white;
+
+  padding:15px 25px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  position:sticky;
+  top:0;
+
+  z-index:999;
+
+  box-shadow:
+  0 2px 15px rgba(0,0,0,.05);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo img{
+  width:48px;
+  height:48px;
+  object-fit:cover;
+  border-radius:14px;
+}
+
+.logo h1{
+  font-size:22px;
+  color:#0095ff;
+  font-weight:800;
+}
+
+.back-btn{
+
+  padding:10px 18px;
+
+  background:#0095ff;
+
+  color:white;
+
+  border-radius:12px;
+
+  font-weight:600;
+
+  text-decoration:none;
+
+  transition:.3s;
+}
+
+.back-btn:hover{
+  background:#0077cc;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+
+  width:100%;
+  max-width:1400px;
+
+  margin:auto;
+
+  padding:30px 20px;
+}
+
+.checkout-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  1fr 420px;
+
+  gap:25px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+
+  background:white;
+
+  border-radius:28px;
+
+  padding:25px;
+
+  box-shadow:
+  0 15px 40px rgba(0,0,0,.05);
+
+  animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+.title{
+
+  font-size:26px;
+
+  font-weight:800;
+
+  margin-bottom:25px;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+.input-group{
+  margin-bottom:22px;
+}
+
+.input-group label{
+
+  display:block;
+
+  margin-bottom:8px;
+
+  font-weight:600;
+}
+
+.input-group input,
+.input-group textarea{
+
+  width:100%;
+
+  padding:16px;
+
+  border:1px solid #ddd;
+
+  border-radius:16px;
+
+  font-size:15px;
+
+  font-family:'Poppins',sans-serif;
+
+  outline:none;
+
+  transition:.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+
+  border-color:#0095ff;
+
+  box-shadow:
+  0 0 0 5px rgba(0,149,255,.1);
+}
+
+textarea{
+  min-height:130px;
+  resize:none;
+}
+
+/* =========================
+   PRODUCT
+========================= */
+
+.product-box{
+
+  display:flex;
+
+  gap:15px;
+
+  margin-bottom:20px;
+}
+
+.product-box img{
+
+  width:120px;
+  height:120px;
+
+  object-fit:cover;
+
+  border-radius:18px;
+}
+
+.product-info h3{
+
+  font-size:20px;
+
+  margin-bottom:10px;
+}
+
+.price{
+
+  color:#0095ff;
+
+  font-size:28px;
+
+  font-weight:800;
+}
+
+/* =========================
+   SUMMARY
+========================= */
+
+.summary{
+
+  margin-top:20px;
+
+  padding-top:20px;
+
+  border-top:1px solid #eee;
+}
+
+.summary-item{
+
+  display:flex;
+  justify-content:space-between;
+
+  margin-bottom:14px;
+}
+
+.total{
+
+  font-size:24px;
+
+  font-weight:800;
+
+  color:#0095ff;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.checkout-btn{
+
+  width:100%;
+
+  padding:18px;
+
+  border:none;
+
+  border-radius:18px;
+
+  background:
+  linear-gradient(
+    135deg,
+    #0095ff,
+    #00b7ff
+  );
+
+  color:white;
+
+  font-size:17px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.checkout-btn:hover{
+
+  transform:translateY(-3px);
+
+  box-shadow:
+  0 12px 30px rgba(0,149,255,.25);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:950px){
+
+  .checkout-grid{
+    grid-template-columns:1fr;
+  }
+
+  .container{
+    padding:18px 15px;
+  }
+
+  .product-box{
+    align-items:center;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- SPLASH -->
+
+<div
+  class="splash"
+  id="splash"
+>
+
+  <div class="splash-logo">
+
+    <img
+      src="logo.jpg"
+      alt="logo"
+    >
+
+  </div>
+
+  <h1>Safe Home</h1>
+
+  <div class="loader"></div>
+
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+  <div class="logo">
+
+    <img
+      src="logo.jpg"
+      alt="logo"
+    >
+
+    <h1>Safe Home</h1>
+
+  </div>
+
+  <a
+    href="produk.html"
+    class="back-btn"
+  >
+    ← Kembali
+  </a>
+
+</header>
+
+<!-- CONTENT -->
+
+<div class="container">
+
+  <div class="checkout-grid">
+
+    <!-- FORM -->
+
+    <div class="card">
+
+      <h2 class="title">
+        Checkout Pesanan
+      </h2>
+
+      <div class="input-group">
+
+        <label>
+          Nama Pembeli
+        </label>
+
+        <input
+          type="text"
+          id="nama"
+          placeholder="Masukkan nama lengkap"
+        >
+
+      </div>
+
+      <div class="input-group">
+
+        <label>
+          Nomor WhatsApp
+        </label>
+
+        <input
+          type="tel"
+          id="whatsapp"
+          placeholder="08xxxxxxxxxx"
+        >
+
+      </div>
+
+      <div class="input-group">
+
+        <label>
+          Alamat Lengkap
+        </label>
+
+        <textarea
+          id="alamat"
+          placeholder="Masukkan alamat lengkap..."
+        ></textarea>
+
+      </div>
+
+      <div class="input-group">
+
+        <label>
+          Jumlah Produk
+        </label>
+
+        <input
+          type="number"
+          id="qty"
+          value="1"
+          min="1"
+        >
+
+      </div>
+
+      <button
+        class="checkout-btn"
+        id="checkoutBtn"
+      >
+
+        🛒 Checkout Sekarang
+
+      </button>
+
+    </div>
+
+    <!-- PRODUCT -->
+
+    <div class="card">
+
+      <h2 class="title">
+        Detail Produk
+      </h2>
+
+      <div id="productDetail">
+
+        Memuat produk...
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const PRODUCT_API =
+'/api/product';
+
+const CHECKOUT_API =
+'/api/checkout';
+
+const params =
+new URLSearchParams(
+  window.location.search
+);
+
+const productId =
+params.get('id');
+
+let selectedProduct = null;
+
+/* =========================
+   SPLASH
+========================= */
+
+window.addEventListener(
+
+  'load',
+
+  () => {
+
+    setTimeout(() => {
+
+      document
+      .getElementById('splash')
+      .classList.add('hide');
+
+    }, 1400);
+
+  }
+
+);
+
+/* =========================
+   LOAD PRODUCT
+========================= */
+
+async function loadProduct(){
+
+  try{
+
+    const response =
+    await fetch(PRODUCT_API);
+
+    const products =
+    await response.json();
+
+    const product =
+    products.find(
+      item => item.id == productId
+    );
+
+    selectedProduct = product;
+
+    if(!product){
+
+      document
+      .getElementById(
+        'productDetail'
+      ).innerHTML =
+      'Produk tidak ditemukan';
+
+      return;
+
+    }
+
+    renderProduct();
+
+  }catch(error){
+
+    console.log(error);
+
+    Swal.fire({
+
+      icon:'error',
+
+      title:'Oops...',
+
+      text:'Gagal memuat produk'
+
+    });
+
+  }
+
+}
+
+loadProduct();
+
+/* =========================
+   RENDER PRODUCT
+========================= */
+
+function renderProduct(){
+
+  const qty =
+  document.getElementById('qty').value;
+
+  const total =
+  Number(selectedProduct.harga)
+  *
+  Number(qty);
+
+  document
+  .getElementById(
+    'productDetail'
+  ).innerHTML = `
+
+    <div class="product-box">
+
+      <img
+        src="${
+          selectedProduct.gambar ||
+
+          'https://via.placeholder.com/300x300?text=Safe+Home'
+        }"
+      >
+
+      <div class="product-info">
+
+        <h3>
+          ${selectedProduct.nama}
+        </h3>
+
+        <div class="price">
+
+          Rp ${Number(
+            selectedProduct.harga
+          ).toLocaleString('id-ID')}
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="summary">
+
+      <div class="summary-item">
+
+        <span>Harga</span>
+
+        <span>
+
+          Rp ${Number(
+            selectedProduct.harga
+          ).toLocaleString('id-ID')}
+
+        </span>
+
+      </div>
+
+      <div class="summary-item">
+
+        <span>Jumlah</span>
+
+        <span>${qty}</span>
+
+      </div>
+
+      <div class="summary-item total">
+
+        <span>Total</span>
+
+        <span>
+
+          Rp ${total
+            .toLocaleString('id-ID')}
+
+        </span>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+/* =========================
+   UPDATE TOTAL
+========================= */
+
+document
+.getElementById('qty')
+.addEventListener(
+
+  'input',
+
+  () => {
+
+    if(selectedProduct){
+
+      renderProduct();
+
+    }
+
+  }
+
+);
+
+/* =========================
+   CHECKOUT
+========================= */
+
+document
+.getElementById('checkoutBtn')
+.addEventListener(
+
+  'click',
+
+  async () => {
+
+    const nama =
+    document
+    .getElementById('nama')
+    .value;
+
+    const whatsapp =
+    document
+    .getElementById('whatsapp')
+    .value;
+
+    const alamat =
+    document
+    .getElementById('alamat')
+    .value;
+
+    const qty =
+    document
+    .getElementById('qty')
+    .value;
+
+    if(
+      !nama ||
+      !whatsapp ||
+      !alamat
+    ){
+
+      Swal.fire({
+
+        icon:'warning',
+
+        title:'Data belum lengkap',
+
+        text:'Lengkapi semua data terlebih dahulu'
+
+      });
+
+      return;
+
+    }
+
+    try{
+
+      const button =
+      document
+      .getElementById(
+        'checkoutBtn'
+      );
+
+      button.disabled = true;
+
+      button.innerHTML =
+      'Mengirim Pesanan...';
+
+      const totalHarga =
+      Number(selectedProduct.harga)
+      *
+      Number(qty);
+
+      const response =
+      await fetch(
+
+        CHECKOUT_API,
+
+        {
+
+          method:'POST',
+
+          headers:{
+            'Content-Type':
+            'application/json'
+          },
+
+          body:JSON.stringify({
+
+            nama_pembeli:nama,
+
+            whatsapp:whatsapp,
+
+            alamat:alamat,
+
+            produk:
+            selectedProduct.nama,
+
+            qty:qty,
+
+            harga:totalHarga,
+
+            tanggal:
+            new Date()
+            .toLocaleString('id-ID')
+
+          })
+
+        }
+
+      );
+
+      const result =
+      await response.json();
+
+      if(result.success){
+
+        Swal.fire({
+
+          icon:'success',
+
+          title:'Checkout Berhasil',
+
+          text:'Pesanan berhasil dikirim',
+
+          confirmButtonColor:'#0095ff'
+
+        });
+
+        setTimeout(() => {
+
+          window.location.href =
+          'produk.html';
+
+        }, 2000);
+
+      }else{
+
+        Swal.fire({
+
+          icon:'error',
+
+          title:'Gagal',
+
+          text:'Pesanan gagal dikirim'
+
+        });
+
+      }
+
+      button.disabled = false;
+
+      button.innerHTML =
+      '🛒 Checkout Sekarang';
+
+    }catch(error){
+
+      console.log(error);
+
+      Swal.fire({
+
+        icon:'error',
+
+        title:'Server Error',
+
+        text:'Terjadi kesalahan server'
+
+      });
+
+    }
+
+  }
+
+);
+
+</script>
+
+</body>
+</html>
